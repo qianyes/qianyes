@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>ioath3.0</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "brand-green": "#39e53d",
+              "brand-green-dark": "#2ab52e",
+              "background-black": "#000000",
+              "card-dark": "#121212",
+              "text-primary": "#ffffff",
+              "text-secondary": "#8e8e93",
+              "accent-purple": "#6d28d9",
+              "accent-red": "#ef4444",
+              "accent-blue": "#3b82f6",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+              "xl": "1rem",
+              "2xl": "1.25rem",
+              "3xl": "1.75rem",
+            },
+            spacing: {
+              'safe-top': 'env(safe-area-inset-top)',
+              'safe-bottom': 'env(safe-area-inset-bottom)',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #000000;
+        color: #ffffff;
+        margin: 0;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .material-symbols-outlined.filled {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+
+      /* --- iPhone 15 Pro Max Simulator Mode (Desktop) --- */
+      @media (min-width: 640px) {
+        body {
+          /* Immersive Desk Background */
+          background-color: #121212;
+          background-image: 
+            radial-gradient(circle at 1px 1px, #333 1px, transparent 0);
+          background-size: 24px 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 100vh;
+          overflow: hidden; /* Hide browser scrollbar */
+          font-family: 'Inter', sans-serif;
+        }
+
+        #root {
+          /* Device Dimensions (15 Pro Max) */
+          width: 430px; 
+          height: 932px;
+          max-height: 95vh; /* Fit on smaller monitors */
+          
+          /* Chassis / Frame */
+          border-radius: 54px;
+          box-shadow: 
+            0 0 0 10px #1a1a1a, /* Inner Bezel */
+            0 0 0 12px #3f3f3f, /* Titanium Frame */
+            0 0 0 13px #000, /* Outer Edge */
+            20px 30px 60px rgba(0,0,0,0.6); /* Realistic Shadow */
+
+          position: relative;
+          background-color: #000000;
+          overflow: hidden; /* Clip content to rounded screen */
+          
+          /* Create a stacking context so fixed elements inside stick to the phone, not the window */
+          transform: translateZ(0); 
+        }
+
+        /* Dynamic Island */
+        #root::after {
+          content: '';
+          position: absolute;
+          top: 14px; /* Inside bezel */
+          left: 50%;
+          transform: translateX(-50%);
+          width: 126px;
+          height: 36px;
+          background-color: #000;
+          border-radius: 20px;
+          z-index: 9999;
+          pointer-events: none;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+  <body class="bg-black text-white min-h-screen antialiased selection:bg-brand-green/30">
+    <div id="root"></div>
+  </body>
+</html>
